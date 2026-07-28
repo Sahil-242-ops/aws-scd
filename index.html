@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Student Community Day — Panipat 2026</title>
+<meta property="og:title" content="AWS Student Community Day — Panipat 2026">
+<meta property="og:description" content="The largest student-led cloud event in Haryana region — 2 September 2026. Free for students.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Rajdhani:ital,wght@0,600;0,700;1,700;1,800&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060913;
+    --card:#0E1526;
+    --card-2:#152038;
+    --line:#1E2B45;
+    --blue:#0072FF;
+    --cyan:#00F0FF;
+    --white:#FFFFFF;
+    --muted:#94A3B8;
+    --radius:8px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--white);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Rajdhani', sans-serif; font-weight:700; text-transform:uppercase;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+
+  /* BACKGROUND RACING VIDEO & OVERLAY */
+  .video-bg-container{
+    position:fixed; inset:0; width:100vw; height:100vh; z-index:-2; overflow:hidden;
+  }
+  .video-bg-media{
+    width:100%; height:100%; object-fit:cover;
+    filter: brightness(0.55) contrast(1.2) saturate(1.2) hue-rotate(185deg);
+  }
+  .video-overlay{
+    position:absolute; inset:0;
+    background: linear-gradient(180deg, rgba(6,9,19,0.75) 0%, rgba(6,9,19,0.65) 40%, rgba(6,9,19,0.95) 100%),
+                radial-gradient(ellipse at 70% 30%, rgba(0,240,255,0.15) 0%, transparent 60%);
+  }
+
+  /* Top accent strip */
+  .checker-strip{
+    height:5px; width:100%;
+    background: linear-gradient(90deg, #0072FF, #00F0FF, #38BDF8, #0072FF);
+  }
+
+  .wrap{max-width:1280px; margin:0 auto; padding:0 32px;}
+
+  /* HEADER / NAVBAR */
+  header.site{
+    position:sticky; top:0; z-index:100;
+    background:rgba(6,9,19,0.88);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px; max-width:1280px; margin:0 auto; gap:20px;
+  }
+  .brand-logo{
+    display:flex; align-items:center; gap:12px;
+  }
+  .brand-logo-text{
+    display:flex; flex-direction:column;
+  }
+  .brand-logo-text .title{
+    font-family:'Rajdhani', sans-serif; font-size:16px; font-weight:800;
+    letter-spacing:0.04em; color:var(--white); line-height:1.1;
+  }
+  .brand-logo-text .subtitle{
+    font-family:'JetBrains Mono', monospace; font-size:10px; color:#00F0FF; letter-spacing:0.12em;
+  }
+
+  .nav-center{display:flex; align-items:center; gap:20px; list-style:none;}
+  .nav-center a{
+    font-family:'Rajdhani', sans-serif; font-size:14px; font-weight:700;
+    letter-spacing:0.06em; color:var(--white); opacity:0.85; transition:all .15s ease;
+  }
+  .nav-center a:hover{opacity:1; color:#00F0FF; text-shadow:0 0 10px rgba(0,240,255,0.6);}
+
+  .header-right{display:flex; align-items:center; gap:20px;}
+
+  /* Header Countdown */
+  .header-cd{display:flex; align-items:center; gap:10px; font-family:'Rajdhani', sans-serif;}
+  .header-cd-item{text-align:center;}
+  .header-cd-item .val{font-size:20px; font-weight:800; color:#00F0FF; line-height:1;}
+  .header-cd-item .lbl{font-size:9.5px; color:var(--muted); font-family:'JetBrains Mono', monospace; letter-spacing:0.08em;}
+
+  .btn-buy-nav{
+    display:inline-block; padding:10px 22px;
+    background:linear-gradient(135deg, #0072FF, #00F0FF); color:#030712;
+    font-family:'Rajdhani', sans-serif; font-size:14px; font-weight:800;
+    letter-spacing:0.08em; text-transform:uppercase;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    box-shadow:0 0 15px rgba(0,240,255,0.4);
+    transition:all .2s ease;
+  }
+  .btn-buy-nav:hover{
+    background:linear-gradient(135deg, #00F0FF, #0072FF); color:#030712;
+    transform:translateY(-2px); box-shadow:0 0 25px rgba(0,240,255,0.8);
+  }
+
+  .hamburger{
+    display:none; background:none; border:1px solid var(--line);
+    color:var(--white); font-size:20px; width:40px; height:40px;
+    border-radius:6px; cursor:pointer; align-items:center; justify-content:center;
+  }
+
+  @media (max-width:980px){
+    .nav-center, .header-cd{display:none;}
+    .hamburger{display:flex;}
+  }
+
+  /* HERO SECTION */
+  .hero{position:relative; padding:70px 0 90px; overflow:hidden; min-height:calc(100vh - 80px); display:flex; align-items:center;}
+  .hero-grid{display:grid; grid-template-columns:1.2fr 0.8fr; gap:60px; align-items:center;}
+  @media (max-width:980px){ .hero-grid{grid-template-columns:1fr; gap:40px;} }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(0,240,255,0.12); border:1px solid rgba(0,240,255,0.4);
+    padding:6px 16px; border-radius:999px; font-size:12px;
+    color:#00F0FF; font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.08em; text-transform:uppercase; margin-bottom:24px;
+  }
+  .eyebrow .dot{width:7px; height:7px; border-radius:50%; background:#00F0FF; box-shadow:0 0 8px #00F0FF;}
+
+  .hero-h1{
+    font-size:clamp(44px, 5.5vw, 76px); line-height:0.95; font-weight:800;
+    font-style:italic; text-transform:uppercase; letter-spacing:0.01em; margin-bottom:24px;
+  }
+  .hero-h1 .accent{color:#00F0FF; font-style:italic;}
+
+  .hero-tagline{
+    border-left:4px solid #00F0FF; padding-left:16px; margin-bottom:20px;
+  }
+  .hero-tagline h3{
+    font-size:clamp(17px, 2.2vw, 22px); font-weight:800; color:var(--white);
+    letter-spacing:0.04em; font-style:italic; line-height:1.25;
+  }
+
+  .hero-desc{
+    color:var(--muted); font-size:15.5px; line-height:1.65; max-width:620px; margin-bottom:34px;
+  }
+
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn-hero-primary{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 34px; background:linear-gradient(135deg, #0072FF, #00F0FF); color:#030712;
+    font-family:'Rajdhani', sans-serif; font-size:16px; font-weight:800;
+    letter-spacing:0.08em; text-transform:uppercase;
+    clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+    box-shadow:0 0 20px rgba(0,240,255,0.4);
+    transition:all .2s ease;
+  }
+  .btn-hero-primary:hover{
+    background:linear-gradient(135deg, #00F0FF, #0072FF); color:#030712;
+    transform:translateY(-2px); box-shadow:0 0 30px rgba(0,240,255,0.8);
+  }
+
+  .btn-hero-secondary{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 32px; background:transparent; color:var(--white);
+    border:1px solid rgba(0,240,255,0.4);
+    font-family:'Rajdhani', sans-serif; font-size:16px; font-weight:800;
+    letter-spacing:0.08em; text-transform:uppercase;
+    clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+    transition:all .2s ease;
+  }
+  .btn-hero-secondary:hover{
+    background:rgba(0,240,255,0.15); border-color:#00F0FF; color:#00F0FF;
+    transform:translateY(-2px); box-shadow:0 0 20px rgba(0,240,255,0.4);
+  }
+
+  /* Right Side Hero Details - Open Display without Box */
+  .hero-info-stack{
+    display:flex; flex-direction:column; gap:28px;
+    background:none; border:none; padding:0; backdrop-filter:none;
+    box-shadow:none;
+  }
+  .info-box-item{
+    display:flex; flex-direction:column; gap:4px;
+    border-left:3px solid #00F0FF; padding-left:18px;
+  }
+  .info-box-item .lbl{
+    display:flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace; font-size:12px;
+    color:#00F0FF; text-transform:uppercase; letter-spacing:0.1em; font-weight:600;
+  }
+  .info-box-item .val{
+    font-family:'Rajdhani', sans-serif; font-size:26px; font-weight:800; color:var(--white);
+  }
+  .info-box-item .subval{
+    font-size:13px; color:var(--muted); font-family:'Inter', sans-serif; margin-top:2px;
+  }
+
+  /* SECTION STYLING */
+  .section{padding:90px 0; border-top:1px solid var(--line); position:relative;}
+  .section-tag{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace; font-size:12px;
+    color:#00F0FF; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:14px;
+  }
+  .section-head{max-width:680px; margin-bottom:48px;}
+  .section-head h2{font-size:clamp(30px, 4vw, 42px); font-weight:800; font-style:italic;}
+  .section-head p{color:var(--muted); font-size:16px; margin-top:10px;}
+
+  /* CARDS GRID */
+  .grid-3{display:grid; grid-template-columns:repeat(3, 1fr); gap:20px;}
+  .grid-4{display:grid; grid-template-columns:repeat(4, 1fr); gap:20px;}
+  @media(max-width:900px){ .grid-3, .grid-4{grid-template-columns:1fr 1fr;} }
+  @media(max-width:550px){ .grid-3, .grid-4{grid-template-columns:1fr;} }
+
+  .feature-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; border-left:3px solid var(--line); transition:all .2s ease;
+  }
+  .feature-card:hover{border-color:#00F0FF; border-left-color:#00F0FF; transform:translateY(-4px); box-shadow:0 4px 20px rgba(0,240,255,0.25);}
+  .feature-card .num{
+    font-family:'Orbitron', sans-serif; font-size:18px; color:#00F0FF; margin-bottom:12px;
+  }
+  .feature-card h3{font-size:20px; margin-bottom:8px;}
+  .feature-card p{color:var(--muted); font-size:14px;}
+
+  /* AGENDA LIST */
+  .agenda-list{border-left:2px solid var(--line); margin-left:8px;}
+  .agenda-row{position:relative; padding:0 0 32px 30px;}
+  .agenda-row::before{
+    content:""; position:absolute; left:-7px; top:4px;
+    width:12px; height:12px; background:var(--bg); border:2px solid #00F0FF; transform:rotate(45deg);
+  }
+  .agenda-time{font-family:'JetBrains Mono', monospace; color:#00F0FF; font-size:14px; margin-bottom:4px; font-weight:600;}
+  .agenda-row h4{font-size:18px; margin-bottom:4px;}
+  .agenda-row p{color:var(--muted); font-size:14px;}
+
+  /* TICKET PRICING */
+  .ticket-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:32px; display:flex; flex-direction:column; gap:16px;
+  }
+  .ticket-card.highlight{
+    border-color:#00F0FF; background:linear-gradient(180deg, rgba(0,240,255,0.12), var(--card) 40%);
+    box-shadow:0 0 30px rgba(0,240,255,0.2);
+  }
+  .ticket-card h3{font-size:22px;}
+  .ticket-price{font-family:'Orbitron', sans-serif; font-size:38px; color:#00F0FF; font-weight:800;}
+  .ticket-card ul{list-style:none; color:var(--muted); font-size:14px; display:flex; flex-direction:column; gap:8px; flex:1;}
+  .ticket-card li::before{content:"— "; color:#00F0FF;}
+
+  /* FAQ DETAILS */
+  details{border-bottom:1px solid var(--line); padding:20px 0;}
+  summary{cursor:pointer; font-weight:700; font-size:17px; list-style:none; display:flex; justify-content:space-between; align-items:center; font-family:'Rajdhani', sans-serif;}
+  summary::after{content:"+"; color:#00F0FF; font-size:22px; font-family:'JetBrains Mono', monospace;}
+  details[open] summary::after{content:"–";}
+  details p{color:var(--muted); margin-top:12px; font-size:15px; max-width:700px;}
+
+  /* FOOTER */
+  footer{padding:60px 0 36px; border-top:1px solid var(--line);}
+  .footer-flex{display:flex; justify-content:space-between; gap:40px; flex-wrap:wrap; margin-bottom:40px;}
+  .footer-col h5{font-size:13px; color:#00F0FF; font-family:'JetBrains Mono', monospace; margin-bottom:14px; letter-spacing:0.08em;}
+  .footer-col ul{list-style:none; display:flex; flex-direction:column; gap:10px; font-size:14px;}
+  .footer-col a:hover{color:#00F0FF;}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND RACING VIDEO -->
+<div class="video-bg-container">
+  <video autoplay loop muted playsinline class="video-bg-media" poster="https://assets.mixkit.co/videos/preview/mixkit-formula-one-race-car-driving-fast-41584-large.mp4">
+    <source src="video.mp4" type="video/mp4">
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-formula-one-race-car-driving-fast-41584-large.mp4" type="video/mp4">
+  </video>
+  <div class="video-overlay"></div>
+</div>
+
+<div class="checker-strip"></div>
+
+<!-- HEADER / NAVBAR -->
+<header class="site" id="home">
+  <nav>
+    <div class="brand-logo">
+      <div class="brand-logo-text">
+        <span class="title">AWS STUDENT COMMUNITY DAY</span>
+        <span class="subtitle">PANIPAT 2026</span>
+      </div>
+    </div>
+
+    <!-- EXACT NAV LINKS: Home | About | Speakers | Agenda | Sponsors | Venue | FAQ | Contact | Buy Ticket -->
+    <ul class="nav-center">
+      <li><a href="#home">HOME</a></li>
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#speakers">SPEAKERS</a></li>
+      <li><a href="#agenda">AGENDA</a></li>
+      <li><a href="#sponsors">SPONSORS</a></li>
+      <li><a href="#venue">VENUE</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
+
+    <div class="header-right">
+      <div class="header-cd">
+        <div class="header-cd-item"><div class="val" id="cd-days">00</div><div class="lbl">DAYS</div></div>
+        <div class="header-cd-item"><div class="val" id="cd-hours">00</div><div class="lbl">HRS</div></div>
+        <div class="header-cd-item"><div class="val" id="cd-min">00</div><div class="lbl">MIN</div></div>
+        <div class="header-cd-item"><div class="val" id="cd-sec">00</div><div class="lbl">SEC</div></div>
+      </div>
+      <a href="https://konfhub.com/aws-scd-panipat-2026" target="_blank" class="btn-buy-nav">BUY TICKET</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open Menu">☰</button>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="wrap" style="width:100%;">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="dot"></span> AWS STUDENT COMMUNITY DAY
+        </div>
+
+        <h1 class="hero-h1">
+          AWS STUDENT<br>COMMUNITY DAY<br><span class="accent">PANIPAT 2026</span>
+        </h1>
+
+        <div class="hero-tagline">
+          <h3>THE LARGEST STUDENT-LED CLOUD EVENT IN HARYANA REGION</h3>
+        </div>
+
+        <p class="hero-desc">
+          <strong>AWS Student Community Day Panipat 2026</strong> is the largest student-led cloud gathering in Haryana, bringing together students, developers, AWS Heroes, Community Builders, and industry experts under one roof. Supported by the global AWS community, the event offers cutting-edge cloud learning, inspiring technical sessions, and valuable networking opportunities.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://konfhub.com/aws-scd-panipat-2026" target="_blank" class="btn-hero-primary">BUY TICKET</a>
+          <a href="#agenda" class="btn-hero-secondary">VIEW AGENDA</a>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE EVENT INFO - OPEN DISPLAY WITHOUT DARK BOX -->
+      <div>
+        <div class="hero-info-stack">
+          <div class="info-box-item">
+            <span class="lbl">📅 DATE</span>
+            <span class="val">02 September 2026</span>
+          </div>
+
+          <div class="info-box-item">
+            <span class="lbl">⚡ START TIME</span>
+            <span class="val">09:00 AM IST</span>
+          </div>
+
+          <div class="info-box-item">
+            <span class="lbl">🎯 VENUE</span>
+            <span class="val">PIET Campus, Panipat</span>
+            <span class="subval">Haryana, India · Full address provided upon booking</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section-tag">01 · OVERVIEW</div>
+    <div class="section-head">
+      <h2>Why Attend Community Day</h2>
+      <p>Organised by student leaders across Panipat and Haryana for builders curious about cloud engineering.</p>
+    </div>
+    <div class="grid-4">
+      <div class="feature-card"><div class="num">500+</div><h3>Student Target</h3><p>Attracting campus cloud clubs and tech students from over 25+ colleges.</p></div>
+      <div class="feature-card"><div class="num">6</div><h3>Technical Tracks</h3><p>Cloud Foundations, GenAI, DevOps, IaC, Labs, and Career Guidance.</p></div>
+      <div class="feature-card"><div class="num">100%</div><h3>Hands-on Focus</h3><p>Live lab sessions, student showcases, and real practitioner mentorship.</p></div>
+      <div class="feature-card"><div class="num">FREE</div><h3>Student Pass</h3><p>Free entry pass for verified students with Credly badge & certificate.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPEAKERS SECTION -->
+<section class="section" id="speakers">
+  <div class="wrap">
+    <div class="section-tag">02 · SPEAKERS &amp; HEROES</div>
+    <div class="section-head">
+      <h2>Keynote Speakers</h2>
+      <p>AWS Heroes, Community Builders, and tech leads sharing real-world cloud expertise.</p>
+    </div>
+    <div class="grid-4">
+      <div class="feature-card"><div class="num">SPEAKER</div><h3>To Be Announced</h3><p>Confirmed AWS Heroes &amp; Industry Speakers will appear here.</p></div>
+      <div class="feature-card"><div class="num">SPEAKER</div><h3>To Be Announced</h3><p>Confirmed AWS Heroes &amp; Industry Speakers will appear here.</p></div>
+      <div class="feature-card"><div class="num">SPEAKER</div><h3>To Be Announced</h3><p>Confirmed AWS Heroes &amp; Industry Speakers will appear here.</p></div>
+      <div class="feature-card"><div class="num">SPEAKER</div><h3>To Be Announced</h3><p>Confirmed AWS Heroes &amp; Industry Speakers will appear here.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACKS SECTION -->
+<section class="section" id="tracks">
+  <div class="wrap">
+    <div class="section-tag">03 · TRACKS</div>
+    <div class="section-head">
+      <h2>Session Lineup</h2>
+      <p>Choose from 6 parallel learning tracks tailored for all experience levels.</p>
+    </div>
+    <div class="grid-3">
+      <div class="feature-card"><div class="num">TRACK 01</div><h3>Cloud Foundations</h3><p>Core AWS services, free-tier setups, and account security essentials.</p></div>
+      <div class="feature-card"><div class="num">TRACK 02</div><h3>GenAI on AWS</h3><p>Amazon Bedrock, SageMaker models, and LLM integrations in projects.</p></div>
+      <div class="feature-card"><div class="num">TRACK 03</div><h3>DevOps &amp; IaC</h3><p>Containers, CI/CD pipelines, and infrastructure deployment live demos.</p></div>
+      <div class="feature-card"><div class="num">TRACK 04</div><h3>Hands-on Labs</h3><p>Bring your laptop to build along with AWS Community Builders on site.</p></div>
+      <div class="feature-card"><div class="num">TRACK 05</div><h3>Career &amp; Certs</h3><p>AWS certification roadmap and recruiter insights for landing cloud roles.</p></div>
+      <div class="feature-card"><div class="num">TRACK 06</div><h3>Student Showcase</h3><p>Campus teams present live cloud applications built on AWS.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDA SECTION -->
+<section class="section" id="agenda">
+  <div class="wrap">
+    <div class="section-tag">04 · SCHEDULE</div>
+    <div class="section-head">
+      <h2>Event Agenda</h2>
+      <p>Full-day timeline planned for maximum learning and networking.</p>
+    </div>
+    <div class="agenda-list">
+      <div class="agenda-row"><div class="agenda-time">09:00 – 09:45</div><h4>Check-in &amp; Breakfast</h4><p>Badge pickup, welcome kit, and morning networking.</p></div>
+      <div class="agenda-row"><div class="agenda-time">09:45 – 10:15</div><h4>Keynote Session</h4><p>Welcoming Haryana's student cloud community.</p></div>
+      <div class="agenda-row"><div class="agenda-time">10:15 – 13:00</div><h4>Parallel Track Talks</h4><p>Cloud Foundations, GenAI, and DevOps technical talks.</p></div>
+      <div class="agenda-row"><div class="agenda-time">13:00 – 14:00</div><h4>Lunch &amp; Expo Break</h4><p>Sponsor booths, food, and mentor discussions.</p></div>
+      <div class="agenda-row"><div class="agenda-time">14:00 – 16:30</div><h4>Hands-on Labs &amp; Showcase</h4><p>Guided lab sessions and student project demos.</p></div>
+      <div class="agenda-row"><div class="agenda-time">16:30 – 17:15</div><h4>Career Panel</h4><p>Industry Q&amp;A on cloud hiring and certification paths.</p></div>
+      <div class="agenda-row"><div class="agenda-time">17:15 – 17:45</div><h4>Closing &amp; Giveaways</h4><p>Group photo, swag distribution, and certificate details.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPONSORS SECTION WITH ENQUIRY BUTTONS -->
+<section class="section" id="sponsors">
+  <div class="wrap">
+    <div class="section-tag">05 · PARTNERS &amp; SPONSORS</div>
+    <div class="section-head">
+      <h2>Event Sponsors</h2>
+      <p>Supporting Haryana's premier student cloud initiative.</p>
+    </div>
+    <div class="grid-4">
+      <div class="feature-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+        <div><div class="num">TITLE</div><h3>Title Partner</h3><p>Top-billed logo placement, keynote slot, main stage banner.</p></div>
+        <a href="mailto:hello@awsscdharyana.community?subject=Title%20Sponsorship%20Enquiry" class="btn-hero-secondary" style="padding:10px 16px; font-size:13px; text-align:center; display:block; margin-top:12px;">ENQUIRE NOW</a>
+      </div>
+
+      <div class="feature-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+        <div><div class="num">GOLD</div><h3>Gold Partner</h3><p>Logo on hero, expo booth, breakout session slot.</p></div>
+        <a href="mailto:hello@awsscdharyana.community?subject=Gold%20Sponsorship%20Enquiry" class="btn-hero-secondary" style="padding:10px 16px; font-size:13px; text-align:center; display:block; margin-top:12px;">ENQUIRE NOW</a>
+      </div>
+
+      <div class="feature-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+        <div><div class="num">SILVER</div><h3>Silver Partner</h3><p>Logo on website, booth space at expo hall.</p></div>
+        <a href="mailto:hello@awsscdharyana.community?subject=Silver%20Sponsorship%20Enquiry" class="btn-hero-secondary" style="padding:10px 16px; font-size:13px; text-align:center; display:block; margin-top:12px;">ENQUIRE NOW</a>
+      </div>
+
+      <div class="feature-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+        <div><div class="num">COMMUNITY</div><h3>Community Partner</h3><p>Logo on site, swag bag inclusion.</p></div>
+        <a href="mailto:hello@awsscdharyana.community?subject=Community%20Sponsorship%20Enquiry" class="btn-hero-secondary" style="padding:10px 16px; font-size:13px; text-align:center; display:block; margin-top:12px;">ENQUIRE NOW</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VENUE SECTION -->
+<section class="section" id="venue">
+  <div class="wrap">
+    <div class="section-tag">06 · LOCATION</div>
+    <div class="section-head">
+      <h2>Venue Details</h2>
+    </div>
+    <div class="feature-card" style="padding:40px; border-left-color:#00F0FF;">
+      <h3 style="font-size:24px; margin-bottom:8px;">PIET Campus, Panipat</h3>
+      <p style="font-size:16px; color:var(--white);">Panipat Institute of Engineering &amp; Technology, NH-44, Samalkha, Panipat, Haryana 132102</p>
+      <p style="margin-top:12px;">Registered attendees receive direct navigation pins, travel notes, and check-in updates by email.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TICKETS SECTION -->
+<section class="section" id="tickets">
+  <div class="wrap">
+    <div class="section-tag">07 · REGISTRATION</div>
+    <div class="section-head">
+      <h2>Get Your Ticket</h2>
+      <p>Reserve your seat early on KonfHub with instant pass confirmation.</p>
+    </div>
+    <div class="grid-3">
+      <div class="ticket-card">
+        <h3>Student Pass</h3>
+        <div class="ticket-price">FREE</div>
+        <ul>
+          <li>Full-day access to all tracks</li>
+          <li>Lunch &amp; refreshment included</li>
+          <li>Participation Certificate + Credly badge</li>
+          <li>Valid student ID required</li>
+        </ul>
+        <a href="https://konfhub.com/aws-scd-panipat-2026" target="_blank" class="btn-hero-primary" style="text-align:center; display:block;">REGISTER ON KONFHUB</a>
+      </div>
+      <div class="ticket-card highlight">
+        <h3>Priority Pass</h3>
+        <div class="ticket-price">₹149</div>
+        <ul>
+          <li>All Student Pass benefits</li>
+          <li>Front-row priority seating</li>
+          <li>Fast-track queue entry</li>
+          <li>Guaranteed confirmed seat</li>
+        </ul>
+        <a href="https://konfhub.com/aws-scd-panipat-2026" target="_blank" class="btn-hero-primary" style="text-align:center; display:block;">BOOK ON KONFHUB</a>
+      </div>
+      <div class="ticket-card">
+        <h3>Pro / Alumni Pass</h3>
+        <div class="ticket-price">₹299</div>
+        <ul>
+          <li>For non-student attendees &amp; alumni</li>
+          <li>Full-day access to all tracks</li>
+          <li>Networking &amp; expo access</li>
+        </ul>
+        <a href="https://konfhub.com/aws-scd-panipat-2026" target="_blank" class="btn-hero-primary" style="text-align:center; display:block;">BOOK ON KONFHUB</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-tag">08 · FAQ</div>
+    <div class="section-head">
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <details open>
+      <summary>Who can attend AWS Student Community Day Panipat?</summary>
+      <p>Any student from undergraduate, postgraduate, or diploma programs across any branch with an interest in cloud tech.</p>
+    </details>
+    <details>
+      <summary>Is registration free?</summary>
+      <p>Yes, the Student Pass is 100% free. Paid passes offer priority seating and fast-track check-in.</p>
+    </details>
+    <details>
+      <summary>How does ticketing work on KonfHub?</summary>
+      <p>When you click Buy Ticket, you are redirected to the official KonfHub event page where you complete registration, get instant email confirmation, and receive your QR badge for entry.</p>
+    </details>
+  </div>
+</section>
+
+<div class="checker-strip"></div>
+
+<!-- FOOTER / CONTACT -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-flex">
+      <div class="footer-col" style="max-width:320px;">
+        <div class="brand-logo" style="margin-bottom:12px;">
+          <div class="brand-logo-text">
+            <span class="title" style="font-size:18px;">AWS STUDENT COMMUNITY DAY</span>
+            <span class="subtitle">PANIPAT 2026</span>
+          </div>
+        </div>
+        <p style="color:var(--muted); font-size:13.5px;">A community-led, student-run cloud conference. Independent volunteer event.</p>
+      </div>
+      <div class="footer-col">
+        <h5>NAVIGATION</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#speakers">Speakers</a></li>
+          <li><a href="#agenda">Agenda</a></li>
+          <li><a href="#sponsors">Sponsors</a></li>
+          <li><a href="#venue">Venue</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>CONTACT US</h5>
+        <ul>
+          <li><a href="mailto:hello@awsscdharyana.community">hello@awsscdharyana.community</a></li>
+          <li><a href="https://konfhub.com/aws-scd-panipat-2026" target="_blank">Register on KonfHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--line); padding-top:20px; text-align:center; color:var(--muted); font-size:12.5px;">
+      © 2026 AWS Student Community Day Panipat. Organised by student volunteers.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Countdown Timer
+  const target = new Date("2026-09-02T09:00:00+05:30").getTime();
+  function tick(){
+    const now = Date.now();
+    let diff = Math.max(0, target - now);
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    const pad = n => String(n).padStart(2,'0');
+    document.getElementById('cd-days').textContent = pad(d);
+    document.getElementById('cd-hours').textContent = pad(h);
+    document.getElementById('cd-min').textContent = pad(m);
+    document.getElementById('cd-sec').textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>

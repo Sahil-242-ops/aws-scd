@@ -1,0 +1,6 @@
+{
+  "name": "aws-scd",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

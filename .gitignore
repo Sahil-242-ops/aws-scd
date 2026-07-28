@@ -1,0 +1,24 @@
+# Dependencies
+node_modules
+**/node_modules
+
+# Production Builds
+dist
+**/dist
+dist-ssr
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Vercel & Environment
+.vercel
+*.local
+.env*
+
+# IDE & OS
+.vscode
+.idea
+.DS_Store
+Thumbs.db
