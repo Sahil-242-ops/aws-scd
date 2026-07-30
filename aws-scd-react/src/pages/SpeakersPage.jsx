@@ -1,5 +1,4 @@
 import Speakers from '../components/Speakers';
-import { Link } from 'react-router-dom';
 
 export default function SpeakersPage() {
   return (

@@ -1,36 +1,45 @@
 import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import useCountdown from '../hooks/useCountdown';
 
 const NAV_LINKS = [
-  { href: '#home',         label: 'HOME' },
-  { href: '#about',        label: 'ABOUT' },
-  { href: '#speakers',     label: 'SPEAKERS' },
-  { href: '#agenda',       label: 'AGENDA' },
-  { href: '#sponsors',     label: 'SPONSORS' },
-  { href: '#venue',        label: 'VENUE' },
-  { href: '#events',       label: 'EVENTS' },
-  { href: '#connect',      label: 'CONNECT' },
-  { href: '#contact-form', label: 'CONTACT' },
-  { href: '#faq',          label: 'FAQ' },
+  { path: '/',         label: 'HOME' },
+  { path: '/about',    label: 'ABOUT' },
+  { path: '/speakers', label: 'SPEAKERS' },
+  { path: '/agenda',   label: 'AGENDA' },
+  { path: '/sponsors', label: 'SPONSORS' },
+  { path: '/venue',    label: 'VENUE' },
+  { path: '/tickets',  label: 'TICKETS' },
+  { path: '/events',   label: 'EVENTS' },
+  { path: '/contact',  label: 'CONTACT' },
+  { path: '/faq',      label: 'FAQ' },
 ];
 
 export default function Navbar({ theme, toggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { days, hours, minutes, seconds } = useCountdown();
+  const location = useLocation();
 
   return (
-    <header className="site" id="home">
+    <header className="site">
       <nav>
-        <div className="brand-logo">
+        <Link to="/" className="brand-logo">
           <div className="brand-logo-text">
             <span className="title">AWS STUDENT COMMUNITY DAY</span>
             <span className="subtitle">PANIPAT 2026</span>
           </div>
-        </div>
+        </Link>
 
         <ul className="nav-center">
-          {NAV_LINKS.map(({ href, label }) => (
-            <li key={href}><a href={href}>{label}</a></li>
+          {NAV_LINKS.map(({ path, label }) => (
+            <li key={path}>
+              <Link
+                to={path}
+                className={location.pathname === path ? 'active-nav-link' : ''}
+              >
+                {label}
+              </Link>
+            </li>
           ))}
         </ul>
 
@@ -63,14 +72,12 @@ export default function Navbar({ theme, toggleTheme }) {
             {theme === 'dark' ? '☀️' : '🌙'}
           </button>
 
-          <a
-            href="https://www.commudle.com/communities/aws-student-builder-group-piet"
-            target="_blank"
-            rel="noreferrer"
+          <Link
+            to="/tickets"
             className="btn-buy-nav"
           >
             BUY TICKET
-          </a>
+          </Link>
 
           <button
             className="hamburger"
@@ -86,8 +93,15 @@ export default function Navbar({ theme, toggleTheme }) {
       </nav>
 
       <div className={`mobile-menu${menuOpen ? ' open' : ''}`}>
-        {NAV_LINKS.map(({ href, label }) => (
-          <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
+        {NAV_LINKS.map(({ path, label }) => (
+          <Link
+            key={path}
+            to={path}
+            onClick={() => setMenuOpen(false)}
+            className={location.pathname === path ? 'active-nav-link' : ''}
+          >
+            {label}
+          </Link>
         ))}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '8px' }}>
           <button
@@ -97,14 +111,13 @@ export default function Navbar({ theme, toggleTheme }) {
           >
             <span>{theme === 'dark' ? '☀️ Day Mode' : '🌙 Night Mode'}</span>
           </button>
-          <a
-            href="https://www.commudle.com/communities/aws-student-builder-group-piet"
-            target="_blank"
-            rel="noreferrer"
-            style={{ color: '#00F0FF' }}
+          <Link
+            to="/tickets"
+            onClick={() => setMenuOpen(false)}
+            style={{ color: '#00F0FF', fontWeight: 'bold' }}
           >
             BUY TICKET →
-          </a>
+          </Link>
         </div>
       </div>
     </header>

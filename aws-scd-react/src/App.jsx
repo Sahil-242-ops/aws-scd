@@ -1,20 +1,20 @@
 import { useState, useEffect } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import './index.css';
 import Navbar            from './components/Navbar';
-import Hero              from './components/Hero';
-import About             from './components/About';
-import Speakers          from './components/Speakers';
-import Tracks            from './components/Tracks';
-import Agenda            from './components/Agenda';
-import Sponsors          from './components/Sponsors';
-import Venue             from './components/Venue';
-import Tickets           from './components/Tickets';
-import Events            from './components/Events';
-import Connect           from './components/Connect';
-import Contact           from './components/Contact';
-import FAQ               from './components/FAQ';
 import Footer            from './components/Footer';
 import ScrollToTopButton from './components/ScrollToTopButton';
+
+import HomePage     from './pages/HomePage';
+import SponsorsPage from './pages/SponsorsPage';
+import AboutPage    from './pages/AboutPage';
+import AgendaPage   from './pages/AgendaPage';
+import SpeakersPage from './pages/SpeakersPage';
+import VenuePage    from './pages/VenuePage';
+import TicketsPage  from './pages/TicketsPage';
+import EventsPage   from './pages/EventsPage';
+import ContactPage  from './pages/ContactPage';
+import FAQPage      from './pages/FAQPage';
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
@@ -34,19 +34,20 @@ export default function App() {
     <>
       <div className="checker-strip" />
       <Navbar theme={theme} toggleTheme={toggleTheme} />
+
       <main>
-        <Hero />
-        <About />
-        <Speakers />
-        <Tracks />
-        <Agenda />
-        <Sponsors />
-        <Venue />
-        <Tickets />
-        <Events />
-        <Connect />
-        <Contact />
-        <FAQ />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/sponsors" element={<SponsorsPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/agenda" element={<AgendaPage />} />
+          <Route path="/speakers" element={<SpeakersPage />} />
+          <Route path="/venue" element={<VenuePage />} />
+          <Route path="/tickets" element={<TicketsPage />} />
+          <Route path="/events" element={<EventsPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/faq" element={<FAQPage />} />
+        </Routes>
       </main>
 
       <ScrollToTopButton />

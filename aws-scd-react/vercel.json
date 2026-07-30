@@ -1,5 +1,5 @@
 {
-  "name": "aws-scd",
+  "name": "aws-scd-official",
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]

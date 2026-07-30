@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 export default function Hero() {
   return (
     <section className="hero">
@@ -11,11 +13,8 @@ export default function Hero() {
           className="video-bg-media"
           poster="https://assets.mixkit.co/videos/preview/mixkit-formula-one-race-car-driving-fast-41584-large.mp4"
         >
+          <source src="/make_fighter_jet_video_fly_in.mp4" type="video/mp4" />
           <source src="/video.mp4" type="video/mp4" />
-          <source
-            src="https://assets.mixkit.co/videos/preview/mixkit-formula-one-race-car-driving-fast-41584-large.mp4"
-            type="video/mp4"
-          />
         </video>
         <div className="video-overlay" />
       </div>
@@ -46,14 +45,9 @@ export default function Hero() {
             </p>
 
             <div className="hero-actions">
-              <a
-                href="https://www.commudle.com/communities/aws-student-builder-group-piet"
-                target="_blank"
-                rel="noreferrer"
-                className="btn-hero-primary"
-              >
+              <Link to="/tickets" className="btn-hero-primary">
                 BUY TICKET
-              </a>
+              </Link>
               <a href="#agenda" className="btn-hero-secondary">VIEW AGENDA</a>
             </div>
           </div>
@@ -72,7 +66,25 @@ export default function Hero() {
               <div className="info-box-item">
                 <span className="lbl">🎯 VENUE</span>
                 <span className="val">PIET Campus, Panipat</span>
-                <span className="subval">Haryana, India · Full address provided upon booking</span>
+                <div style={{ marginTop: '6px', fontSize: '13px', fontFamily: "'JetBrains Mono', monospace" }}>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Panipat+Institute+of+Engineering+and+Technology+Samalkha+Panipat"
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ color: '#00F0FF', fontWeight: '700', textDecoration: 'underline' }}
+                  >
+                    GOOGLE MAPS
+                  </a>
+                  <span style={{ color: 'var(--muted)', margin: '0 8px' }}>|</span>
+                  <a
+                    href="https://maps.apple.com/?q=Panipat+Institute+of+Engineering+and+Technology+Samalkha+Panipat"
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ color: '#00F0FF', fontWeight: '700', textDecoration: 'underline' }}
+                  >
+                    APPLE MAPS
+                  </a>
+                </div>
               </div>
             </div>
           </div>

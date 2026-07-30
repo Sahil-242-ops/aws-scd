@@ -30,9 +30,9 @@ const CONTACT_INFO = [
 ];
 
 const QUICK_CONNECT = [
-  { icon: '📱', label: 'Join WhatsApp',  sub: 'Get quick updates',   href: 'https://chat.whatsapp.com/EmUhEaFVULDGS1MittXxKt', color: '#22C55E' },
-  { icon: '📅', label: 'Meetup Events',  sub: 'Register for events', href: 'https://www.meetup.com/aws-sbg-at-panipat-institute-of-engineering-and-tech', color: '#ED1C40' },
-  { icon: '🚀', label: 'Join Commudle', sub: 'Indian dev community', href: 'https://www.commudle.com/communities/aws-student-builder-group-piet', color: '#5C2D91' },
+  { img: 'https://cdn.simpleicons.org/whatsapp/FFFFFF', label: 'Join WhatsApp',  sub: 'Get quick updates',   href: 'https://chat.whatsapp.com/EmUhEaFVULDGS1MittXxKt', color: '#25D366', glowColor: 'rgba(37, 211, 102, 0.55)' },
+  { img: 'https://cdn.simpleicons.org/meetup/FFFFFF', label: 'Meetup Events',  sub: 'Register for events', href: 'https://www.meetup.com/aws-sbg-at-panipat-institute-of-engineering-and-tech', color: '#ED1C40', glowColor: 'rgba(237, 28, 64, 0.55)' },
+  { img: '/commudle-logo192.png', label: 'Join Commudle', sub: 'Indian dev community', href: 'https://www.commudle.com/communities/aws-student-builder-group-piet', color: '#5C2D91', glowColor: 'rgba(92, 45, 145, 0.65)' },
 ];
 
 export default function Contact() {
@@ -108,9 +108,22 @@ export default function Contact() {
 
             <h3 className="contact-sub-head" style={{ marginTop: '32px' }}>Quick Connect</h3>
             <div className="quick-connect-row">
-              {QUICK_CONNECT.map(({ icon, label, sub, href, color }) => (
-                <a key={label} href={href} className="quick-connect-btn" style={{ background: color }}>
-                  <span className="quick-connect-icon">{icon}</span>
+              {QUICK_CONNECT.map(({ icon, img, label, sub, href, color, glowColor }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="quick-connect-btn"
+                  style={{ background: color, '--glow-color': glowColor }}
+                >
+                  <span className="quick-connect-icon">
+                    {img ? (
+                      <img src={img} alt={label} style={{ width: '22px', height: '22px', objectFit: 'contain', verticalAlign: 'middle' }} />
+                    ) : (
+                      icon
+                    )}
+                  </span>
                   <span className="quick-connect-label">{label}</span>
                   <span className="quick-connect-sub">{sub}</span>
                 </a>

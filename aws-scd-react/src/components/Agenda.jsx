@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const AGENDA = [
   {
@@ -77,76 +77,110 @@ const AGENDA = [
 ];
 
 export default function Agenda() {
-  const scrollRef = useRef(null);
+  const pinWrapperRef = useRef(null);
+  const trackRef = useRef(null);
+  const [translateX, setTranslateX] = useState(0);
 
   useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
+    const handleScroll = () => {
+      if (!pinWrapperRef.current || !trackRef.current) return;
 
-    const handleWheel = (e) => {
-      if (e.deltaY !== 0) {
-        el.scrollLeft += e.deltaY * 1.4;
-      }
+      const wrapper = pinWrapperRef.current;
+      const track = trackRef.current;
+
+      const rect = wrapper.getBoundingClientRect();
+      const wrapperHeight = wrapper.offsetHeight;
+      const viewportHeight = window.innerHeight;
+
+      // Distance available to scroll through
+      const totalScrollableDistance = wrapperHeight - viewportHeight;
+
+      if (totalScrollableDistance <= 0) return;
+
+      // Calculate how far we've scrolled into the pin container
+      const scrolled = -rect.top;
+      const progress = Math.min(1, Math.max(0, scrolled / totalScrollableDistance));
+
+      // Calculate maximum horizontal distance track needs to move
+      const maxTrackMove = track.scrollWidth - window.innerWidth + 80;
+      const targetTranslate = progress * Math.max(0, maxTrackMove);
+
+      setTranslateX(targetTranslate);
     };
 
-    el.addEventListener('wheel', handleWheel, { passive: true });
-    return () => el.removeEventListener('wheel', handleWheel);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
+    handleScroll();
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
   return (
-    <section className="section" id="agenda">
-      <div className="wrap">
-        <div className="section-tag">04 · SCHEDULE</div>
-        <div className="section-head">
-          <h2>EVENT AGENDA</h2>
-          <p>A full day of exciting cloud sessions and hands-on activities. Don't miss out!</p>
+    <div className="agenda-pin-wrapper" ref={pinWrapperRef} id="agenda">
+      <section className="agenda-sticky-container">
+        <div className="wrap" style={{ zIndex: 10, position: 'relative' }}>
+          <div className="section-tag">04 · SCHEDULE</div>
+          <div className="section-head" style={{ marginBottom: 0 }}>
+            <h2>EVENT AGENDA</h2>
+            <p>Scroll down vertically to walk through the complete event schedule timeline!</p>
+          </div>
         </div>
-      </div>
 
-      {/* HORIZONTAL AGENDA TIMELINE CONTAINER WITH VERTICAL MOUSE WHEEL SCROLL */}
-      <div className="agenda-horizontal-scroll" ref={scrollRef}>
-        <div className="agenda-horizontal-track">
-          {/* Horizontal center timeline line */}
-          <div className="agenda-timeline-line" />
+        {/* PINNED HORIZONTAL TRACK ANIMATED ON VERTICAL PAGE SCROLL */}
+        <div className="agenda-horizontal-viewport">
+          <div
+            className="agenda-horizontal-track"
+            ref={trackRef}
+            style={{
+              transform: `translateX(-${translateX}px)`,
+              transition: 'transform 0.15s cubic-bezier(0.1, 0.5, 0.1, 1)',
+            }}
+          >
+            {/* Horizontal center timeline line */}
+            <div className="agenda-timeline-line" />
 
-          {/* Cards */}
-          {AGENDA.map((item, index) => {
-            const isTop = index % 2 === 1;
-            return (
-              <div
-                className={`agenda-card-wrapper ${isTop ? 'position-top' : 'position-bottom'}`}
-                key={item.num}
-              >
-                {/* Node dot on the line */}
-                <div className="agenda-node-dot" />
+            {/* Cards */}
+            {AGENDA.map((item, index) => {
+              const isTop = index % 2 === 1;
+              return (
+                <div
+                  className={`agenda-card-wrapper ${isTop ? 'position-top' : 'position-bottom'}`}
+                  key={item.num}
+                >
+                  {/* Node dot on line */}
+                  <div className="agenda-node-dot" />
 
-                {/* Card Box */}
-                <div className="agenda-horizontal-card">
-                  <div className="agenda-card-watermark">{item.num}</div>
-                  <div className="agenda-card-header">
-                    <span className="agenda-time-text">{item.time}</span>
-                    <span
-                      className="agenda-tag-badge"
-                      style={{
-                        backgroundColor: `${item.tagColor}22`,
-                        color: item.tagColor,
-                        borderColor: item.tagColor,
-                      }}
-                    >
-                      {item.tag}
-                    </span>
+                  {/* Card Box */}
+                  <div className="agenda-horizontal-card">
+                    <div className="agenda-card-watermark">{item.num}</div>
+                    <div className="agenda-card-header">
+                      <span className="agenda-time-text">{item.time}</span>
+                      <span
+                        className="agenda-tag-badge"
+                        style={{
+                          backgroundColor: `${item.tagColor}22`,
+                          color: item.tagColor,
+                          borderColor: item.tagColor,
+                        }}
+                      >
+                        {item.tag}
+                      </span>
+                    </div>
+
+                    <h3 className="agenda-card-title">
+                      {item.title} {item.subTag && <span className="agenda-subtag">{item.subTag}</span>}
+                    </h3>
+                    <p className="agenda-card-desc">{item.desc}</p>
                   </div>
-
-                  <h3 className="agenda-card-title">
-                    {item.title} {item.subTag && <span className="agenda-subtag">{item.subTag}</span>}
-                  </h3>
-                  <p className="agenda-card-desc">{item.desc}</p>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

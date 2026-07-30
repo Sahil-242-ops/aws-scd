@@ -1,0 +1,315 @@
+.sponsors-page-root {
+  min-height: 100vh;
+  background: #030712;
+  color: #ffffff;
+  padding-bottom: 80px;
+}
+
+.sp-top-nav {
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+  background: rgba(6, 9, 19, 0.85);
+  backdrop-filter: blur(10px);
+}
+
+.sp-back-link {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  transition: all 0.2s ease;
+}
+
+.sp-back-link:hover {
+  color: #00F0FF;
+}
+
+.sp-top-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 240, 255, 0.12);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #00F0FF;
+  letter-spacing: 0.08em;
+}
+
+.sp-header-section {
+  padding: 60px 0 40px;
+}
+
+.sp-main-h1 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+
+.sp-main-sub {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.sp-packages-section {
+  padding: 40px 0 60px;
+}
+
+.sp-sub-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #00F0FF;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.sp-sec-h2 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 34px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.sp-packages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 24px;
+}
+
+.sp-package-card {
+  background: rgba(14, 21, 38, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.sp-package-card.featured {
+  border-color: #00F0FF;
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.25);
+  background: rgba(20, 32, 56, 0.9);
+}
+
+.sp-package-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 240, 255, 0.5);
+  box-shadow: 0 8px 30px rgba(0, 240, 255, 0.2);
+}
+
+.sp-card-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: #00F0FF;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.sp-tier-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.sp-tier-price {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: #00F0FF;
+  margin-bottom: 20px;
+}
+
+.sp-perks-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+  flex-grow: 1;
+}
+
+.sp-perks-list li {
+  font-size: 13.5px;
+  color: #cbd5e1;
+  line-height: 1.4;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.sp-bullet {
+  color: #00F0FF;
+  font-weight: bold;
+}
+
+.sp-select-btn {
+  width: 100%;
+  padding: 10px 16px;
+  background: rgba(0, 240, 255, 0.12);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  color: #00F0FF;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.sp-package-card.featured .sp-select-btn {
+  background: linear-gradient(135deg, #0072FF, #00F0FF);
+  color: #030712;
+  border: none;
+}
+
+.sp-select-btn:hover {
+  background: #00F0FF;
+  color: #030712;
+}
+
+/* SECTION 2: FORM */
+.sp-form-section {
+  padding: 40px 0;
+}
+
+.sp-form-sub {
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: 6px;
+}
+
+.sp-form-card {
+  max-width: 680px;
+  margin: 0 auto;
+  background: #090e1a;
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  border-radius: 10px;
+  padding: 36px;
+  box-shadow: 0 0 35px rgba(0, 240, 255, 0.15);
+}
+
+.sp-form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sp-form-header h3 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.sp-required-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  color: #00F0FF;
+  letter-spacing: 0.1em;
+}
+
+.sp-grid-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sp-form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .sp-form-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sp-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sp-form-group label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+.sp-form-group input,
+.sp-form-group select,
+.sp-form-group textarea {
+  background: #0d1424;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 12px 14px;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.sp-form-group input:focus,
+.sp-form-group select:focus,
+.sp-form-group textarea:focus {
+  outline: none;
+  border-color: #00F0FF;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
+}
+
+.sp-form-group select option {
+  background: #0d1424;
+  color: #ffffff;
+}
+
+.btn-submit-proposal {
+  width: 100%;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, #0072FF, #00F0FF);
+  color: #030712;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+  transition: all 0.25s ease;
+  margin-top: 10px;
+}
+
+.btn-submit-proposal:hover:not(:disabled) {
+  background: linear-gradient(135deg, #00F0FF, #0072FF);
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.8);
+}
